@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>bisa html</title>
+    <style>
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      }
+      .judul {
+        text-align: center;
+      }
+      #hasil_emosi {
+        text-align: center;
+        font-size: 50px;
+      }
+    </style>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <h1 class="judul" style="color: rgb(187, 82, 100)">HTML sangat ez</h1>
+    <button id="tombol">klik disini!</button>
+    <p id="hasil">silahkan klik tombol diatas</p>
+    <img src="img/s-l1200.jpg" width="200px" alt="gambar anya" />
+
+    <br />
+    <input type="text" id="nama" placeholder="masukkan nama" />
+    <br />
+    <select name="emosi" id="emosi">
+      <option value="" selected disabled># pilih emosi kamu</option>
+      <option value="😊">senang</option>
+      <option value="😭">sedih</option>
+      <option value="😠">marah</option>
+    </select>
+
+    <h1 id="hasil_emosi"></h1>
+
+    <script>
+      // mendapatkan elemen HTML
+      const tombol = document.getElementById("tombol");
+      const hasil = document.getElementById("hasil");
+      const emosiSelect = document.getElementById("emosi");
+      const hasilEmosi = document.getElementById("hasil_emosi");
+      const namaInput = document.getElementById("nama");
+
+      // memberikan event listener kepada tombol
+      tombol.addEventListener("click", tampilkanHasil);
+
+      // fungsi menampilkan hasil
+      function tampilkanHasil() {
+        const nama = namaInput.value;
+        const emosi = emosiSelect.value;
+
+        hasil.innerHTML = `Halo, ${nama}!`;
+        if (emosi) {
+          hasilEmosi.innerHTML = emosi; // menampilkan emoji
+        } else {
+          hasilEmosi.innerHTML = ""; // jika tidak ada emosi yang dipilih
+        }
+      }
+    </script>
+  </body>
+</html>
